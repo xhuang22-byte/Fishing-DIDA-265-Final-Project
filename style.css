@@ -1,0 +1,177 @@
+body{
+    background-image: url('/Users/xinyuanh/Library/Mobile Documents/com~apple~CloudDocs/DIDA 265/Final project/asset/Untitled_Artwork 2.png');
+    background-size: cover;
+}
+
+.h{ /* the text next to the button */
+    font-size: 20px;
+    margin-left:10%;
+}
+
+.fishingButton{
+    background-color: #F5F5DC; 
+    border: 2px solid #4c6d9f; 
+    border-radius: 5%;
+    color: rgb(85, 104, 113);
+    text-align: center;
+    font-size: 10px;
+    margin: 2px;
+    cursor: pointer;
+}
+
+.fishingButton:hover {
+        background-color: #4c6d9f; /* change button color from beige to blue when mouse hover over*/
+        color: #F5F5DC; 
+    }
+
+.fishingRod { /*animation of the fishing rod line that picks up the fish; draws from down to up*/
+    fill: none;
+    /* Stroke-dasharray property */
+    stroke-dasharray: 640px; /* the length of the path */
+    stroke-dashoffset: 640px;
+}
+
+.fishingRod.go {
+    animation: moveUp 6.3s forwards; /*animation name, duration, and direction*/
+}
+.fishingRod.reversed {
+    animation: moveDown 6.3s forwards;
+}
+@keyframes moveUp {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: 640px; /*line shrinks from down to up*/
+    }
+}
+@keyframes moveDown {
+    from {
+        stroke-dashoffset: 640px; /*up to down*/
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.fishing{ 
+    offset-path: path("M470 680 L500 50");
+    offset-rotate: -10deg; /*changes rotation of the fish to make it look like it's being pulled up by the fishing rod*/
+    transform: translate(-470px, -680px); /*x, y*/
+}
+
+/*2 direction of fish animation called*/
+.fishing.go {
+    animation: fishUp 6.4s forwards; /*animation name, duration, and direction*/
+}
+.fishing.reversed {
+    animation: fishDown 6.4s forwards; /*animation name, duration, and direction*/
+}
+
+/*animation that makes the fish move up and down along the fishing rod line*/
+@keyframes fishUp {
+    0% {
+        offset-distance: 0%;
+    }
+    100% {
+        offset-distance: 100%;
+    }
+}
+@keyframes fishDown {
+    0% {
+        offset-distance: 100%;
+    }
+    100% {
+        offset-distance: 0%;
+    }
+}
+
+.fishpath{ /* the path for all the fish but invisible so it don't look messy */
+    opacity: 0; /* 0 = completely transparent, 1 = completely opaque */
+}
+
+.ofish1 { /*orange fish swimming */
+    /* offset path = the path for the fish to swim along */
+  offset-path: path("M-1 493.582C626.719 435.553 601.591 540.687 952.417 513.38C1233.08 491.533 1442.41 436.691 1512 412.582");
+  offset-rotate: auto; /* offset-rotate = the fish will rotate to follow the path */
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 2000ms; /* delay the start of the animation by 2 seconds */
+   
+}
+
+.ofish2 { /*orange fish */
+  offset-path: path("M-1 740.902C427.141 835.055 882.792 773.602 1009.83 740.902C1111.47 714.742 1388.29 704.067 1514 702");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 4500ms; /* delay animation by 4.5 seconds */
+}
+
+.ofish3 { /*orange fish */
+  offset-path: path("M0 705C221.518 642.193 514.644 665.074 663.02 682.36C870.746 718.085 1315.56 622.339 1512 570");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 6000ms; /* delay animation by 6 seconds */
+}
+
+.gfish1 { /*green fish */
+  offset-path: path("M0 315.185C223.438 379.466 753.97 325.019 991.305 289.76C1160.24 268.461 1408.82 280.886 1512 289.76");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+}
+
+.gfish2 { /*green fish */
+  offset-path: path("M0 705C221.518 642.193 514.644 665.074 663.02 682.36C870.746 718.085 1315.56 622.339 1512 570");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 7500ms; /* delay animation by 7.5 seconds */
+}
+
+.gfish3 { /*green fish */
+  offset-path: path("M0 568.217C236.066 513.868 1106.36 618.093 1512 677.217");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 3000ms; /* delay animation by 3 seconds */
+}
+
+.gfish4 { /*green fish */
+  offset-path: path("M0 705C221.518 642.193 514.644 665.074 663.02 682.36C870.746 718.085 1315.56 622.339 1512 570");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 2500ms; /* delay animation by 2.5 seconds */
+}
+
+.pfish1 { /*purple fish */
+  offset-path: path("M-1 834.78C625.436 986.048 752.681 807.847 1068.25 793.089C1320.7 781.283 1324.37 758.24 1514 845.771");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear; 
+}
+
+.pfish2 { /*purple fish */
+  offset-path: path("M0 705C221.518 642.193 514.644 665.074 663.02 682.36C870.746 718.085 1315.56 622.339 1512 570");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 3000ms; /* delay animation by 3 seconds */  
+}
+
+.pfish3 { /*purple fish */
+  offset-path: path("M-1 740.902C427.141 835.055 882.792 773.602 1009.83 740.902C1111.47 714.742 1388.29 704.067 1514 702");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear;
+  animation-delay: 10000ms; /* delay animation by 10 seconds */  
+}
+
+.pfish4 { /*purple fish */
+  offset-path: path("M-1 834.78C625.436 986.048 752.681 807.847 1068.25 793.089C1320.7 781.283 1324.37 758.24 1514 845.771");
+  offset-rotate: auto;
+  animation: swimming 7500ms infinite linear; 
+}
+
+@keyframes swimming {
+    /* gives animation name so we can use it repeatedly and defines the animation distance from where to where*/
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
