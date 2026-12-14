@@ -24,9 +24,8 @@ body{
         color: #F5F5DC; 
     }
 
-.fishingRod { /*animation of the fishing rod line that picks up the fish; draws from down to up*/
+.fishingRod { /*animation of the fishing rod line that picks up the fish; draws from down to up (animation of line being drawn out)*/
     fill: none;
-    /* Stroke-dasharray property */
     stroke-dasharray: 640px; /* the length of the path */
     stroke-dashoffset: 640px;
 }
@@ -65,7 +64,7 @@ body{
     animation: fishUp 6.4s forwards; /*animation name, duration, and direction*/
 }
 .fishing.reversed {
-    animation: fishDown 6.4s forwards; /*animation name, duration, and direction*/
+    animation: fishDown 6.4s forwards; 
 }
 
 /*animation that makes the fish move up and down along the fishing rod line*/
